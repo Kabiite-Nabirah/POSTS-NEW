@@ -5,11 +5,17 @@ const express = require('express');
 const connectDB = require('./db')
 require('dotenv').config()
 
+const userRoutes = require('./routes/users');
+
 const app = express();
+app.use(express.json());
 
 app.get('/', (req, res) => {
     res.send('Welcome to the Post API!');
 })
+
+// user routes
+app.use('/users', userRoutes);
 
 const PORT = process.env.PORT || 3000;
 

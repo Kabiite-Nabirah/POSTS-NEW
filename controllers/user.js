@@ -6,7 +6,7 @@ const register = async (req, res) => {
     const { name, email, password, confirmPassword } = req.body;
 
     try {
-        const existingUser = await UserfindOne({ email }) ;
+        const existingUser = await User.findOne({ email }) ;
     
         if (existingUser) {
             return res.status(400).json({ message: 'User already exists' });
@@ -36,4 +36,29 @@ const register = async (req, res) => {
 
 }
 
-module.exports = { register };
+const login = async (req, res) => {
+    const {email, password } = req.body;
+
+    try {
+
+        const existingUser = await User.findOne({ email });
+
+        if (!existingUser) {
+            return res.status(404).json({ message: 'User not found, please register'});
+        }
+
+        const isPasswordCorrect = await bcrypt.compare(password, existingUser.password);
+
+        if (!isPasswordCorrect) {
+            return res.status(400).json({ message: 'The paasword is incorrect'});
+        }
+
+        const token = jwt.sign({ id: existingUser._id, email: existingUser.email }, process.env.JWT_SECRET, { expiresIn: '1h'});
+
+        res.status(200).json({ message: 'Login sucessful', result: {name: existingUser.name, email: existingUser.email }, token});
+    }catch (error) {
+        res.status(500).json({ message: 'Error while logging in', error: error.message });
+    }
+}
+
+module.exports = { register, login };
