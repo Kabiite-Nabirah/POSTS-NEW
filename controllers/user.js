@@ -28,7 +28,7 @@ const register = async (req, res) => {
 
         const token = jwt.sign({ id: newUser._id, email: newUser.email }, process.env.JWT_SECRET, { expiresIn: '1h'});
                    
-        res.status(201).json({ message: 'User created sucessfully', result: newUser, token});
+        res.status(201).json({ message: 'User created successfully', result: newUser, token});
 
     } catch (error) {
         res.status(500).json({ message: 'Error while registering user', error: error.message});
@@ -50,12 +50,12 @@ const login = async (req, res) => {
         const isPasswordCorrect = await bcrypt.compare(password, existingUser.password);
 
         if (!isPasswordCorrect) {
-            return res.status(400).json({ message: 'The paasword is incorrect'});
+            return res.status(400).json({ message: 'The password is incorrect'});
         }
 
         const token = jwt.sign({ id: existingUser._id, email: existingUser.email }, process.env.JWT_SECRET, { expiresIn: '1h'});
 
-        res.status(200).json({ message: 'Login sucessful', result: {name: existingUser.name, email: existingUser.email }, token});
+        res.status(200).json({ message: 'Login successful', result: {name: existingUser.name, email: existingUser.email }, token});
     }catch (error) {
         res.status(500).json({ message: 'Error while logging in', error: error.message });
     }

@@ -10,14 +10,14 @@ const auth = (req, res, next) => {
             return res.status(400).json({ message: 'Unauthorised access, token is missing' });
         }
 
-        let decodeData;
+        let decodedData;
 
         decodedData = jwt.verify(token, process.env.JWT_SECRET);
         req.userId = decodedData.id;
 
         next();
     } catch (error) {
-        res.status(401).json({ message: 'Unauthorized access, invalid token', error: error.mesaage });
+        res.status(401).json({ message: 'Unauthorized access, invalid token', error: error.message });
     }
 
 }
